@@ -1,0 +1,19 @@
+MHA VERSION 49 PATCH AUDIT
+
+Base: MHA_VERSION_48_FAST_DATE_TOP_PAGE.zip
+
+Changed files:
+- app.js
+  * Added single-entry mobile/browser back handling for dashboard-first navigation.
+  * Dashboard trend chart uses real daily sales data for last 30 days / last 7 days with a smooth line and bounded local scale.
+  * Date quick controls now include day, month with numeric prefix and full month name, and year; selectors sync to existing date value/current date without auto-filling blank date inputs.
+- sw.js
+  * Bumped cache version and app.js cache query to v49.
+
+No intentional changes to app language, Supabase credentials/adapter, business records, product/order/invoice logic, or theme.
+
+Validation:
+- node --check app.js: PASS
+- node --check sw.js: PASS
+- ZIP integrity: checked after creation
+- Runtime browser, Android hardware-back, and live Supabase tests: NOT performed.
