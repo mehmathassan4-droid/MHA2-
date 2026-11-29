@@ -1,0 +1,13 @@
+MHA VERSION 51 — CHANGE AUDIT
+
+Base: MHA Version 50 ZIP. Existing Supabase configuration and data files were preserved. No database reset or migration was performed.
+
+Implemented in source:
+1. Product Master now has default GST percentage and GST calculation method (Original MRP / After Discounts).
+2. Store Price has GST method alongside per-store GST percentage; selecting a product preloads its Product Master GST defaults.
+3. Order line snapshots GST percentage/method and discount percentages. GST amount is calculated using original MRP quantity or final discounted sale amount, depending on selected method. Sequential TP discount and extra discount are reflected in line amounts.
+4. Invoice shows Discount percentage details and GST percentage only; GST amount is not printed as a separate value. Amount columns and total remain currency amounts.
+5. Date fields now have a compact green date menu with day/month/year selectors and + / − controls, numbered month labels, and a close button.
+6. Service worker/cache version advanced to v51. ZIP contents remain flat at root.
+
+Validation performed: JavaScript syntax check (node --check) and ZIP integrity check. This was not a live Supabase or browser-device test.

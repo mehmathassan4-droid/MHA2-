@@ -1,0 +1,10 @@
+MHA VERSION 50 PATCH AUDIT
+
+Scope: minimal UI-only changes on Version 49.
+- Month selector label explicitly includes month number; month list is numbered 01-12.
+- English-only replacements for visible Urdu loading/reminder text found in app.js and index.html.
+- Animated dots added for in-progress login/account messages and loading states.
+- Process Indicators On/Off setting added to App Settings.
+- Service worker/app cache query version updated to v50.
+
+Not live-tested: Android device behavior, Supabase authentication/storage/database, and every workflow.
