@@ -122,7 +122,7 @@ begin
   insert into public.mha_documents(collection,id,data,updated_at)
   values ('profiles',p_user_id::text,jsonb_build_object(
     'role','booker','requestedRole',p_requested_role,'status','pending',
-    'email',lower(p_email),'displayName',split_part(lower(p_email),'@',1),
+    'email',lower(p_email),'displayName',coalesce(nullif(trim((select u.raw_user_meta_data->>'display_name' from auth.users u where u.id=p_user_id)),''),split_part(lower(p_email),'@',1)),
     'createdAt',now()
   ),now())
   on conflict (collection,id) do update
