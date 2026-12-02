@@ -1,7 +1,7 @@
-// MHA Version 55 service worker: GitHub Pages project-path safe.
-const MHA_SW_VERSION='mha-project2-v55';
+// MHA Version 56 service worker: GitHub Pages project-path safe.
+const MHA_SW_VERSION='mha-project2-v56';
 const BASE_URL = new URL('./', self.registration.scope);
-const SHELL_PATHS = ['', 'index.html', 'app.js?v=55', 'supabase-adapter.js?v=55', 'manifest.webmanifest?v=55', 'icon-32.png', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
+const SHELL_PATHS = ['', 'index.html', 'app.js?v=56', 'supabase-adapter.js?v=56', 'manifest.webmanifest?v=55', 'icon-32.png', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 const SHELL_URLS = SHELL_PATHS.map(path => new URL(path, BASE_URL).href);
 const EXTERNAL_LIBS = ['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2'];
 self.addEventListener('install', event => {
