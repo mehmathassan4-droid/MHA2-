@@ -42,6 +42,15 @@
     async signOut(){const {error}=await sb.auth.signOut();if(error)throw error;},
     async currentUser(){const {data}=await sb.auth.getUser();return mapUser(data.user);}
   };
+  window.mhaUploadProductImage=async(file,productId)=>{
+    if(!file||!file.type?.startsWith('image/'))throw new Error('Select a valid image.');
+    const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';
+    const path=`${uid((await sb.auth.getUser()).data.user)||'user'}/${String(productId).replace(/[^a-zA-Z0-9_-]/g,'_')}-${crypto.randomUUID()}.${ext}`;
+    const {error}=await sb.storage.from('mha-product-images').upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type});
+    if(error)throw error;
+    const {data}=sb.storage.from('mha-product-images').getPublicUrl(path);
+    return data.publicUrl;
+  };
   window.supabaseClient=sb;
   window.firebase={apps:[{}],auth:()=>auth,firestore:()=>db};
   window.firebase.firestore.FieldValue={serverTimestamp:stamp,increment:n=>({__mhaIncrement:Number(n||0)})};
